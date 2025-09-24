@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GadgetsOnline.Models
 {
     //[Bind(Exclude = "OrderId")]
+    [Table("orders", Schema = "gadgetsonline_dbo")]
     public class Order
     {
         [ScaffoldColumn(false)]

@@ -1,6 +1,7 @@
 using GadgetsOnline.Models;
 using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GadgetsOnline.Models
 {
@@ -29,6 +30,16 @@ namespace GadgetsOnline.Models
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+            // Configure PostgreSQL schema
+            modelBuilder.HasDefaultSchema("gadgetsonline_dbo");
+
+            // Configure table mappings
+            modelBuilder.Entity<Product>().ToTable("products");
+            modelBuilder.Entity<Category>().ToTable("categories");
+            modelBuilder.Entity<Cart>().ToTable("carts");
+            modelBuilder.Entity<Order>().ToTable("orders");
+            modelBuilder.Entity<OrderDetail>().ToTable("orderdetails");
+
             // Configure relationships
             modelBuilder.Entity<Category>()
                 .HasMany(c => c.Products)
@@ -55,4 +66,3 @@ namespace GadgetsOnline.Models
 
 
 }
-
